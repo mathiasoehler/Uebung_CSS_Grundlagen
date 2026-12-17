@@ -1,0 +1,79 @@
+/* Übung 02: Box-Modell, Musterlösung */
+
+/* 1. Mit border-box zählen Padding und Rahmen zur angegebenen Breite. */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Seite */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f8fafc;
+    color: #1f2937;
+}
+
+/* 3. Hauptbereich */
+main {
+    max-width: 48rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* 4. Karte. Dank border-box bleibt die Gesamtbreite bei 20rem,
+   obwohl 2 x 1rem Padding und 2 x 2px Rahmen dazukommen. */
+.karte {
+    width: 20rem;
+    padding: 1rem;
+    border: 2px solid #94a3b8;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+/* 5. Abstände innerhalb der Karte */
+.karte h2 {
+    margin: 0 0 0.5rem;
+}
+
+.karte p {
+    margin: 0 0 1rem;
+}
+
+/* 6. Bildfläche */
+.bild {
+    height: 8rem;
+    background-color: #cbd5e1;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+/* 7. Button. Ein Link ist inline, Padding oben und unten wirkt
+   erst mit inline-block zuverlässig. */
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #2f5d3a;
+    border-radius: 0.25rem;
+    color: #2f5d3a;
+    text-decoration: none;
+}
+
+/* 8. Hinweiskasten */
+.hinweis {
+    width: 50%;
+    margin: 2rem auto;
+    padding: 1rem;
+    border-left: 4px solid #c2410c;
+    background-color: #fff7ed;
+}
+
+.hinweis p {
+    margin: 0;
+}
+
+/* 9. Absätze. Die beiden Margins von 1rem überlappen sich (margin collapsing),
+   die Lücke ist 1rem, nicht 2rem. */
+main > p {
+    margin: 1rem 0;
+}

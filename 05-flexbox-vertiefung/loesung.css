@@ -1,0 +1,90 @@
+/* Übung 05: Flexbox Vertiefung, Musterlösung */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem 2rem; }
+header a { color: #ffffff; }
+main { padding: 1rem 2rem; }
+.kachel { background-color: #e8f0ea; padding: 1rem; border-radius: 0.5rem; }
+
+/* 1. Sticky Footer: body als Spalte mit voller Fensterhöhe,
+   main nimmt mit flex: 1 den ganzen Rest. */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* 2. Kopfzeile: margin-left auto schiebt nur die Navigation nach rechts,
+   flex-shrink 0 verhindert, dass das Logo bei wenig Platz gestaucht wird. */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.claim {
+    margin: 0;
+    opacity: 0.8;
+}
+
+header nav {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+}
+
+/* 3. Suchzeile */
+.suche {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.suche input {
+    flex: 1;
+    padding: 0.5rem;
+}
+
+.suche button {
+    flex: 0 0 auto;
+    padding: 0.5rem 1rem;
+}
+
+/* 4. Galerie: jede Kachel startet bei 12rem, darf wachsen und schrumpfen. */
+.galerie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.kachel {
+    flex: 1 1 12rem;
+    min-height: 6rem;
+}
+
+/* 5. Katze des Monats: order -1 holt sie vor alle anderen,
+   Basis 100% füllt die erste Zeile allein. */
+.featured {
+    order: -1;
+    flex-basis: 100%;
+    background-color: #2f5d3a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 6. Kachel «klein»: align-self überschreibt das Strecken nur für dieses Element. */
+.klein {
+    align-self: flex-start;
+    min-height: 0;
+}

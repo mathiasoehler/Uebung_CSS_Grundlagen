@@ -1,0 +1,22 @@
+/* Übung 06: Grid Grundlagen
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; display: flex; justify-content: center; align-items: center; }
+figure { margin: 0; background-color: #cbd5e1; border-radius: 0.25rem; display: flex; align-items: flex-end; padding: 0.5rem; }
+
+/* 1. Hauptstruktur: Header 4rem, Footer 4rem, main der Rest */
+
+
+/* 2. Hauptbereich: Breite begrenzen und zentrieren */
+
+
+/* 3. Galerie: drei gleich breite Spalten */
+
+
+/* 4. Formular: Beschriftung links 8rem, Feld rechts */
+
+
+/* 5. Button in der rechten Spalte */

@@ -1,0 +1,111 @@
+/* Übung 03: Typografie und Farben, Musterlösung */
+
+/* 1. Grundschrift und Zeilenabstand */
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 1rem 2rem;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background-color: #fffdf8;
+}
+
+/* 2. Titel und Untertitel */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.untertitel {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: #6b7280;
+    margin: 0 0 1rem;
+}
+
+/* 3. Navigation */
+nav a {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: #2f5d3a;
+    margin-right: 1.5rem;
+}
+
+nav a:hover {
+    color: #c2410c;
+}
+
+/* 4. Zwischentitel h2 */
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* 5. Absätze, Zeilenlänge begrenzen */
+p {
+    max-width: 36rem;
+}
+
+/* 6. Zitat */
+blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+    border-left: 4px solid #2f5d3a;
+    font-size: 1.125rem;
+    font-style: italic;
+    color: #374151;
+}
+
+/* 7. Kasten mit hsl-Farben. Gleicher Farbton 145, nur Helligkeit anders. */
+.kasten {
+    background-color: hsl(145 30% 95%);
+    color: hsl(145 40% 20%);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.kasten h2 {
+    border-bottom: none;
+    margin-top: 0;
+}
+
+.kasten strong {
+    color: #c2410c;
+}
+
+/* 8. Warnung. rgba mit Alpha 0.1 ergibt den hellen Hintergrund
+   aus derselben Farbe wie der Text. */
+.warnung {
+    background-color: rgba(185, 28, 28, 0.1);
+    color: rgb(185, 28, 28);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+}
+
+/* 9. Schriftgrössen mit em. em bezieht sich auf das Elternelement,
+   deshalb wächst jede Stufe: 16px, 20px, 25px, 31.25px.
+   Mit 1.25rem wären alle drei Stufen gleich gross. */
+.gross {
+    font-size: 1.25em;
+}
+
+/* 10. Fusszeile */
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #9ca3af;
+}

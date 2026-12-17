@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100%;
+    display: grid;
+    grid-template-rows: 4rem 1fr 4rem; /* Hauptstruktur: Header 4rem, Footer 4rem, main Rest */
+}
+
+header, footer {
+    background-color: grey;
+    border: 1px solid #000000;
+    font-weight: 900;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between; /* links und rechts an die Ränder */
+    align-items: center; /* vertikal zentriert */
+    padding: 0 1rem; /* Padding nur horizontal */
+}
+
+header a, footer a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Navigationspunkte nebeneinander */
+    gap: 1.5rem;
+}
+
+main {
+    overflow: auto; /* nicht gefordert, verhindert Überlauf aus dem 100vh-Grid */
+}
+
+h1, h2, p {
+    padding: 0 1rem; /* Padding nur horizontal */
+}
+
+section .termine {
+    display: flex;
+    flex-wrap: wrap; /* zwei Artikel pro Zeile, Rest bricht um */
+}
+
+article {
+    width: 50%; /* zwei pro Zeile, border-box ist vorgegeben */
+    border: 1px solid #cccccc;
+}
+
+.datum {
+    font-style: italic; /* Datum kursiv und rechtsbündig */
+    text-align: right;
+}
+
+.ausgebucht {
+    opacity: 0.5; /* ausgebuchte Termine halb transparent */
+}
+
+@media (max-width: 700px) {
+    body {
+        grid-template-rows: auto 1fr 4rem; /* Header wächst mit der Navigation */
+    }
+
+    header {
+        flex-direction: column; /* Mobile: Logo und Navigation untereinander */
+        align-items: flex-start; /* linksbündig */
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    nav ul {
+        flex-direction: column; /* Mobile: Navigationspunkte untereinander */
+        gap: 0.25rem;
+    }
+
+    section .termine {
+        flex-direction: column-reverse; /* Mobile: Reihenfolge umgekehrt */
+    }
+
+    article {
+        width: 100%; /* Mobile: ein Artikel pro Zeile */
+    }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 01: Selektoren</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+    <nav>
+        <ul>
+            <li><a href="#">Start</a></li>
+            <li><a href="#">Katzen</a></li>
+            <li><a href="#">Über uns</a></li>
+            <li><a href="https://www.tierschutz.com" target="_blank">Tierschutz Schweiz</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <p class="intro">Wir vermitteln Katzen, die ein neues Zuhause suchen.</p>
+    <p>Alle Tiere sind geimpft, gechipt und tierärztlich untersucht.</p>
+    <p id="hinweis">Besuche sind nur nach Voranmeldung möglich.</p>
+
+    <article>
+        <h2>Unsere Katzen</h2>
+        <p>Aktuell suchen diese Katzen ein Zuhause:</p>
+        <ul class="katzen">
+            <li>Mira
+                <ul>
+                    <li>3 Jahre</li>
+                    <li>Wohnungskatze</li>
+                </ul>
+            </li>
+            <li>Felix
+                <ul>
+                    <li>7 Jahre</li>
+                    <li>Freigänger</li>
+                </ul>
+            </li>
+            <li>Luna</li>
+        </ul>
+        <p>Weitere Katzen folgen laufend.</p>
+    </article>
+
+    <article>
+        <h2>Öffnungszeiten</h2>
+        <p>Die Station ist an folgenden Tagen geöffnet:</p>
+        <table>
+            <tr><th>Tag</th><th>Zeit</th></tr>
+            <tr><td>Montag</td><td>14 bis 17 Uhr</td></tr>
+            <tr><td>Mittwoch</td><td>14 bis 17 Uhr</td></tr>
+            <tr><td>Samstag</td><td>10 bis 16 Uhr</td></tr>
+            <tr><td>Sonntag</td><td>geschlossen</td></tr>
+        </table>
+        <p>Feiertage ausgenommen, siehe <a href="#" target="_blank">Kalender</a>.</p>
+    </article>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

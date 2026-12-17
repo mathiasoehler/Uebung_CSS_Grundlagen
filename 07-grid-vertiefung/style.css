@@ -1,0 +1,26 @@
+/* Übung 07: Grid Vertiefung
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem 2rem; }
+nav { background-color: #e8f0ea; padding: 1rem; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { color: #2f5d3a; }
+main { padding: 1rem; }
+.kachel { background-color: #cbd5e1; padding: 1rem; border-radius: 0.25rem; min-height: 6rem; }
+
+/* 1. Seitenlayout mit Grid-Areas: Kopf oben, Navigation links 14rem, Inhalt rechts, Fuss unten */
+
+
+/* 2. Kopf: Titel links, Zusatz rechts, mit Grid */
+
+
+/* 3. Kacheln: so viele Spalten wie Platz haben, mindestens 10rem */
+
+
+/* 4. Grosse Kachel: zwei Spalten und zwei Zeilen */
+
+
+/* 5. Lücken schliessen */

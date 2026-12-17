@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeitsblatt CSS Grundlagen: zehn Übungen im Prüfungsformat</title>
+  <style>
+    :root {
+      --bg: #fbfaf7; --flaeche: #ffffff; --text: #1f2937; --schwach: #6b7280;
+      --akzent: #2f5d3a; --akzent2: #c2410c; --rahmen: #e5e7eb; --code-bg: #f3f4f6; --ok: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827; --flaeche: #1f2937; --text: #e5e7eb; --schwach: #9ca3af;
+        --akzent: #86efac; --akzent2: #fdba74; --rahmen: #374151; --code-bg: #0f172a; --ok: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; background: var(--bg); color: var(--text); }
+    .blatt { max-width: 56rem; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin: 0 0 0.25rem; }
+    .untertitel { color: var(--schwach); margin: 0 0 1.5rem; }
+    h2 { font-size: 1.3rem; margin: 3rem 0 1rem; padding-bottom: 0.25rem; border-bottom: 2px solid var(--akzent); display: flex; align-items: center; gap: 0.6rem; }
+    h2 input { width: 1.2rem; height: 1.2rem; margin: 0; }
+    h2 .zeit { margin-left: auto; font-size: 0.8rem; font-weight: 400; color: var(--schwach); }
+    .kasten { background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .kasten.aufgabe { border-left: 5px solid var(--akzent); }
+    .erledigt .kasten.aufgabe { border-left-color: var(--ok); opacity: 0.85; }
+    .lernziel { color: var(--schwach); font-size: 0.9rem; margin: 0 0 0.75rem; }
+    ol, ul { padding-left: 1.3rem; }
+    li { margin: 0.3rem 0; }
+    code { background: var(--code-bg); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.9em; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0 0; }
+    .links a { display: inline-block; padding: 0.4rem 0.9rem; border: 1px solid var(--akzent); border-radius: 0.4rem; color: var(--akzent); text-decoration: none; font-size: 0.9rem; }
+    .links a.loesung { border-color: var(--rahmen); color: var(--schwach); }
+    .ziele { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+    .ziele figure { margin: 0; flex: 1 1 16rem; }
+    .ziele img { width: 100%; height: auto; border: 1px solid var(--rahmen); border-radius: 0.4rem; display: block; }
+    .ziele figcaption { font-size: 0.8rem; color: var(--schwach); margin-top: 0.25rem; }
+    details { margin-top: 0.75rem; }
+    summary { cursor: pointer; color: var(--akzent2); font-weight: 600; }
+    details p, details ul { margin: 0.5rem 0 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rahmen); }
+    th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+    .stand { font-size: 0.85rem; color: var(--schwach); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+<div class="blatt">
+  <header>
+    <h1>Arbeitsblatt CSS Grundlagen</h1>
+    <p class="untertitel">Zehn Übungen im Prüfungsformat des Moduls Web-Grundlagen, von Selektoren bis zur Prüfungssimulation</p>
+  </header>
+
+  <section class="kasten">
+    <h3 style="margin-top:0">So arbeitest du</h3>
+    <ol>
+      <li>Jede Übung hat einen Ordner mit <code>index.html</code> (darf nicht verändert werden), <code>style.css</code> (hier schreibst du), <code>loesung.css</code> und den Zielbildern <code>ziel-*.png</code>.</li>
+      <li>Öffne <code>index.html</code> im Browser, stell Browser und Editor nebeneinander, arbeite die Vorgaben der Reihe nach ab und vergleiche mit dem Zielbild. Hover-Zustände und Scroll-Verhalten siehst du nur live.</li>
+      <li>Die Vorgaben sind bewusst in Prosa gehalten, wie in der Prüfung. Die Eigenschaftsnamen musst du selbst kennen. Wenn du eine nicht weisst, schlag sie im Vault nach, nicht in der Lösung.</li>
+      <li>Erst wenn du fertig bist oder das Zeitbudget abgelaufen ist, öffnest du <code>loesung.css</code>. Vergleiche Zeile für Zeile und notiere, was du anders gemacht hast und ob es trotzdem richtig ist.</li>
+      <li>Nutze die DevTools: Elements und Styles zeigen, welche Regel gewinnt. Computed zeigt das Box-Modell-Diagramm. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> schaltet die responsive Ansicht ein.</li>
+      <li>Zusatzübung nach jeder Lösung: Leere <code>style.css</code> und schreib die Übung ein zweites Mal aus dem Kopf, mit Timer.</li>
+    </ol>
+    <p>Die Haken bei den Titeln werden im Browser gespeichert. Farben und Masse sind so gewählt, dass du sie exakt übernehmen kannst, dann stimmt das Zielbild pixelgenau.</p>
+  </section>
+
+  <!-- 01 -->
+  <section id="u01">
+    <h2><input type="checkbox" data-id="u01"> Übung 01: Selektoren <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Element-, Klassen- und ID-Selektor, Nachfahren- und Kind-Kombinator, Pseudoklassen hover, nth-child und first-of-type, Attributselektor, Spezifität.</p>
+      <p>Die Regel <code>main p { color: #1f2937; }</code> ist vorgegeben und bleibt stehen.</p>
+      <ol>
+        <li>Grundschrift: <code>body</code> serifenlos, Textfarbe <code>#1f2937</code>.</li>
+        <li>Alle <code>h2</code> in <code>#2f5d3a</code>.</li>
+        <li>Nur der Absatz mit der Klasse <code>intro</code> kursiv und 1.2rem gross.</li>
+        <li>Der Absatz mit der ID <code>hinweis</code> in <code>#b91c1c</code> und fett.</li>
+        <li>Links in der Navigation ohne Unterstreichung, Farbe <code>#2f5d3a</code>, bei Hover unterstrichen.</li>
+        <li>Die direkten Listenpunkte von <code>ul.katzen</code> fett, die verschachtelten Punkte darin wieder normal.</li>
+        <li>Tabellenköpfe linksbündig, jede gerade Tabellenzeile mit Hintergrund <code>#f3f4f6</code>.</li>
+        <li>Der erste Absatz in jedem <code>article</code> in <code>#6b7280</code>.</li>
+        <li>Alle Links mit <code>target="_blank"</code> in <code>#c2410c</code>, über einen Attributselektor.</li>
+        <li>Text in der Fusszeile 0.85rem und <code>#9ca3af</code>.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="01-selektoren/ziel-desktop.png" alt="Zielbild Übung 01"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Warum gewinnt <code>#hinweis</code> gegen <code>main p</code>, obwohl <code>main p</code> aus zwei Selektoren besteht?</summary>
+        <p>Spezifität wird nicht gezählt, sondern in Kategorien verglichen: zuerst IDs, dann Klassen, Attribute und Pseudoklassen, zuletzt Elemente. <code>#hinweis</code> hat 1-0-0, <code>main p</code> hat 0-0-2. Eine ID schlägt beliebig viele Klassen, eine Klasse schlägt beliebig viele Elemente. Erst bei Gleichstand entscheidet die Reihenfolge im Stylesheet.</p>
+      </details>
+      <p class="links"><a href="01-selektoren/index.html">Übung öffnen</a><a class="loesung" href="01-selektoren/loesung.html">Lösung ansehen</a><a class="loesung" href="01-selektoren/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="u02">
+    <h2><input type="checkbox" data-id="u02"> Übung 02: Box-Modell <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: content-box und border-box, margin, padding, border, Kurzschreibweisen mit zwei und drei Werten, margin auto, inline und inline-block, Margin Collapsing.</p>
+      <ol>
+        <li>Alle Elemente rechnen mit <code>border-box</code>.</li>
+        <li><code>body</code> ohne Aussenabstand, Hintergrund <code>#f8fafc</code>, serifenlos, Text <code>#1f2937</code>.</li>
+        <li><code>main</code> maximal 48rem breit und horizontal zentriert, 2rem Abstand oben und unten, 1rem Innenabstand links und rechts.</li>
+        <li><code>.karte</code> genau 20rem Gesamtbreite, 1rem Innenabstand, Rahmen 2px durchgezogen <code>#94a3b8</code>, Ecken 0.5rem gerundet, weisser Hintergrund, 1rem Abstand nach unten. Prüfe in den DevTools, dass die Karte 320 Pixel breit ist.</li>
+        <li>In der Karte: <code>h2</code> ohne Abstand oben und 0.5rem nach unten, <code>p</code> ohne Abstand oben und 1rem nach unten.</li>
+        <li><code>.bild</code> 8rem hoch, Hintergrund <code>#cbd5e1</code>, Ecken 0.25rem, 1rem Abstand nach unten.</li>
+        <li><code>.button</code> als inline-block, Innenabstand 0.5rem oben und unten sowie 1rem links und rechts, Rahmen 1px <code>#2f5d3a</code>, Ecken 0.25rem, Textfarbe <code>#2f5d3a</code>, keine Unterstreichung.</li>
+        <li><code>.hinweis</code> halb so breit wie <code>main</code> und horizontal zentriert mit 2rem Abstand oben und unten, 1rem Innenabstand, linker Rahmen 4px <code>#c2410c</code>, Hintergrund <code>#fff7ed</code>. Der Absatz darin ohne Aussenabstand.</li>
+        <li>Die beiden letzten Absätze, die direkt in <code>main</code> liegen, mit je 1rem Abstand oben und unten.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="02-boxmodell/ziel-desktop.png" alt="Zielbild Übung 02"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Wie gross ist die Lücke zwischen den beiden letzten Absätzen, 1rem oder 2rem?</summary>
+        <p>1rem. Vertikale Aussenabstände benachbarter Blockelemente überlappen sich, der grössere gewinnt. Das heisst Margin Collapsing. In Flex- und Grid-Containern passiert das nicht, dort addieren sich die Abstände, weshalb dort <code>gap</code> die bessere Wahl ist.</p>
+      </details>
+      <p class="links"><a href="02-boxmodell/index.html">Übung öffnen</a><a class="loesung" href="02-boxmodell/loesung.html">Lösung ansehen</a><a class="loesung" href="02-boxmodell/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="u03">
+    <h2><input type="checkbox" data-id="u03"> Übung 03: Typografie und Farben <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Schrift-Stapel mit Rückfall, rem, em und Prozent, line-height, letter-spacing, text-transform, font-weight, Farben als Hex, rgb, rgba und hsl.</p>
+      <ol>
+        <li><code>html</code> Schriftgrösse 100 Prozent. <code>body</code> ohne Aussenabstand, Innenabstand 1rem oben und unten sowie 2rem links und rechts, Schrift Georgia mit Rückfall Times New Roman und serif, Zeilenabstand 1.6, Text <code>#1f2937</code>, Hintergrund <code>#fffdf8</code>.</li>
+        <li><code>h1</code> 2.5rem, Schriftstärke 400, Buchstabenabstand -0.02em, kein Aussenabstand. <code>.untertitel</code> 1.125rem, kursiv, <code>#6b7280</code>, nur 1rem Abstand nach unten.</li>
+        <li>Links in <code>nav</code>: Arial mit Rückfall Helvetica und sans-serif, 0.8rem, Grossbuchstaben, Buchstabenabstand 0.1em, keine Unterstreichung, <code>#2f5d3a</code>, 1.5rem Abstand nach rechts. Bei Hover <code>#c2410c</code>.</li>
+        <li><code>h2</code> 1.5rem, Stärke 700, 0.25rem Innenabstand unten, darunter eine Linie 1px <code>#e5e7eb</code>.</li>
+        <li>Absätze maximal 36rem breit.</li>
+        <li><code>blockquote</code> 1.5rem Abstand oben und unten, 1rem Innenabstand links, linker Rahmen 4px <code>#2f5d3a</code>, 1.125rem, kursiv, <code>#374151</code>.</li>
+        <li><code>.kasten</code> Hintergrund <code>hsl(145 30% 95%)</code>, Text <code>hsl(145 40% 20%)</code>, Innenabstand 1rem oben und unten sowie 1.5rem seitlich, Ecken 0.5rem. Das <code>h2</code> darin ohne Linie und ohne Abstand oben, <code>strong</code> darin <code>#c2410c</code>.</li>
+        <li><code>.warnung</code> Hintergrund <code>rgba(185, 28, 28, 0.1)</code>, Text <code>rgb(185, 28, 28)</code>, Innenabstand 0.75rem oben und unten sowie 1rem seitlich, Ecken 0.25rem, Arial 0.9rem.</li>
+        <li><code>.gross</code> Schriftgrösse 1.25em. Schau dir an, was mit den drei verschachtelten Stufen passiert.</li>
+        <li><code>footer</code> 2rem Abstand oben, zentriert, 0.875rem, <code>#9ca3af</code>.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="03-typografie-farben/ziel-desktop.png" alt="Zielbild Übung 03"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Wie gross ist Stufe 3 in Pixel, und was ändert sich, wenn du 1.25rem statt 1.25em schreibst?</summary>
+        <p>em bezieht sich auf die Schriftgrösse des Elternelements. Die Stufen bauen aufeinander auf: 16px, 20px, 25px, 31.25px. rem bezieht sich immer auf das Wurzelelement <code>html</code>, mit 1.25rem wären alle drei Stufen 20px. Darum rem für Schriftgrössen und em nur dort, wo etwas bewusst mit der Schrift mitwachsen soll, etwa Innenabstände eines Buttons.</p>
+      </details>
+      <p class="links"><a href="03-typografie-farben/index.html">Übung öffnen</a><a class="loesung" href="03-typografie-farben/loesung.html">Lösung ansehen</a><a class="loesung" href="03-typografie-farben/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="u04">
+    <h2><input type="checkbox" data-id="u04"> Übung 04: Flexbox Grundlagen <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Flex-Container und Flex-Items, Hauptachse und Querachse, justify-content, align-items, gap, flex-direction, flex: 1, margin-top auto.</p>
+      <p>Reset, Grundschrift und <code>a.button</code> sind vorgegeben.</p>
+      <ol>
+        <li><code>.leiste</code>: Logo links, Navigation rechts, beides vertikal zentriert. Innenabstand 1rem oben und unten sowie 2rem seitlich, Hintergrund <code>#2f5d3a</code>, Text weiss. <code>.logo</code> fett und 1.25rem.</li>
+        <li>Liste in der Navigation: Punkte nebeneinander mit 1.5rem Lücke, ohne Aufzählungszeichen und ohne Abstände. Links weiss ohne Unterstreichung.</li>
+        <li><code>.hero</code> 16rem hoch, Hintergrund <code>#e8f0ea</code>, Inhalt horizontal und vertikal zentriert, Text zentriert. <code>h1</code> ohne Abstand oben und 0.5rem unten.</li>
+        <li><code>.karten</code> als Reihe mit 1rem Lücke, Innenabstand 1rem oben und unten sowie 2rem seitlich. Jede Karte gleich breit, 1rem Innenabstand, Rahmen 1px <code>#cbd5e1</code>, Ecken 0.5rem. Alle drei Karten gleich hoch, obwohl Felix mehr Text hat.</li>
+        <li>Der Button in jeder Karte sitzt am unteren Rand, linksbündig und nicht auf volle Breite gestreckt.</li>
+        <li><code>.seitenleiste</code> Innenabstand 1rem oben und unten sowie 2rem seitlich, Liste als Spalte mit 0.5rem Lücke, ohne Aufzählungszeichen und Abstände, Links <code>#2f5d3a</code>.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="04-flexbox-grundlagen/ziel-desktop.png" alt="Zielbild Übung 04"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Was macht <code>justify-content</code>, wenn <code>flex-direction: column</code> gesetzt ist?</summary>
+        <p>justify-content arbeitet immer entlang der Hauptachse, align-items entlang der Querachse. Bei column ist die Hauptachse vertikal. justify-content verteilt dann oben und unten, align-items richtet links und rechts aus. Die Eigenschaften wechseln also nicht ihren Namen, sondern die Achse dreht sich.</p>
+      </details>
+      <p class="links"><a href="04-flexbox-grundlagen/index.html">Übung öffnen</a><a class="loesung" href="04-flexbox-grundlagen/loesung.html">Lösung ansehen</a><a class="loesung" href="04-flexbox-grundlagen/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="u05">
+    <h2><input type="checkbox" data-id="u05"> Übung 05: Flexbox Vertiefung <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: flex-grow, flex-shrink und flex-basis, flex-wrap, order, align-self, margin-left auto, Sticky Footer.</p>
+      <ol>
+        <li>Der Footer klebt am unteren Fensterrand, auch wenn wenig Inhalt da ist. Lösung über <code>body</code> als Flex-Spalte mit Mindesthöhe 100vh, <code>main</code> nimmt den ganzen Rest.</li>
+        <li><code>header</code> als Reihe, vertikal zentriert, 1.5rem Lücke. <code>.logo</code> fett, 1.25rem und darf nie schrumpfen. <code>.claim</code> ohne Aussenabstand, Deckkraft 0.8. Die Navigation ganz rechts, ihre Links mit 1rem Lücke.</li>
+        <li><code>.suche</code> als Reihe mit 0.5rem Lücke und 1.5rem Abstand nach unten. Das Eingabefeld füllt den Platz, der Button bleibt so breit wie sein Inhalt. Beide 0.5rem Innenabstand, der Button seitlich 1rem.</li>
+        <li><code>.galerie</code>: Kacheln umbrechen, 1rem Lücke. Jede Kachel startet bei 12rem Breite, darf wachsen und schrumpfen, mindestens 6rem hoch.</li>
+        <li><code>.featured</code> steht vor allen anderen Kacheln und füllt die erste Zeile allein. Hintergrund <code>#2f5d3a</code>, weiss, fett.</li>
+        <li><code>.klein</code> wird nicht auf die Zeilenhöhe gestreckt und hat keine Mindesthöhe.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="05-flexbox-vertiefung/ziel-desktop.png" alt="Zielbild Übung 05 Desktop"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+        <figure><img src="05-flexbox-vertiefung/ziel-schmal.png" alt="Zielbild Übung 05 schmal"><figcaption>Ziel bei 520 Pixel Breite, ohne Media Query</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Was bedeutet <code>flex: 1</code> ausgeschrieben, und warum ist die Basis dabei wichtig?</summary>
+        <p><code>flex: 1</code> entspricht <code>flex: 1 1 0%</code>. Mit Basis 0 starten alle Items bei null und teilen sich den gesamten Platz gleich auf, unabhängig vom Inhalt. <code>flex: auto</code> wäre <code>1 1 auto</code>: dort startet jedes Item bei seiner Inhaltsbreite und bekommt nur den Rest dazu, Items mit mehr Text bleiben breiter.</p>
+      </details>
+      <p class="links"><a href="05-flexbox-vertiefung/index.html">Übung öffnen</a><a class="loesung" href="05-flexbox-vertiefung/loesung.html">Lösung ansehen</a><a class="loesung" href="05-flexbox-vertiefung/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="u06">
+    <h2><input type="checkbox" data-id="u06"> Übung 06: Grid Grundlagen <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: grid-template-rows und grid-template-columns, die Einheit fr, repeat, gap mit einem und zwei Werten, grid-column, justify-self.</p>
+      <ol>
+        <li><code>body</code> als Grid mit drei Zeilen: Header 4rem, <code>main</code> der Rest, Footer 4rem, Mindesthöhe 100vh. Header und Footer sind bereits Flex-Container mit zentriertem Inhalt.</li>
+        <li><code>main</code> volle Breite bis maximal 60rem, zentriert, 1rem Innenabstand.</li>
+        <li><code>.galerie</code> drei gleich breite Spalten mit 1rem Lücke, jede <code>figure</code> mindestens 8rem hoch.</li>
+        <li><code>.formular</code> zwei Spalten: 8rem für die Beschriftung, der Rest für das Feld. 0.75rem Lücke zwischen den Zeilen, 1rem zwischen den Spalten, Inhalte vertikal zentriert, maximal 32rem breit. Eingabefelder mit 0.5rem Innenabstand.</li>
+        <li>Der Button steht in der zweiten Spalte, linksbündig statt gestreckt, Innenabstand 0.5rem oben und unten sowie 1.5rem seitlich.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="06-grid-grundlagen/ziel-desktop.png" alt="Zielbild Übung 06"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Was ist der Unterschied zwischen <code>1fr 1fr 1fr</code> und <code>33.33% 33.33% 33.33%</code>, sobald <code>gap: 1rem</code> dazukommt?</summary>
+        <p>fr verteilt den Platz, der nach Abzug der Lücken übrig bleibt. Drei Spalten mit je 1fr plus zwei Lücken passen immer exakt in den Container. Prozentwerte beziehen sich auf die ganze Containerbreite und ignorieren die Lücken: drei Mal ein Drittel plus 2rem ist breiter als der Container, die dritte Spalte läuft über.</p>
+      </details>
+      <p class="links"><a href="06-grid-grundlagen/index.html">Übung öffnen</a><a class="loesung" href="06-grid-grundlagen/loesung.html">Lösung ansehen</a><a class="loesung" href="06-grid-grundlagen/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="u07">
+    <h2><input type="checkbox" data-id="u07"> Übung 07: Grid Vertiefung <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: grid-template-areas und grid-area, auto-fit mit minmax, span über Spalten und Zeilen, grid-auto-flow dense.</p>
+      <ol>
+        <li><code>.seite</code> als Grid: Spalten 14rem und Rest, Zeilen so hoch wie der Inhalt, Rest, so hoch wie der Inhalt, Mindesthöhe 100vh. Bereiche: Kopf über beide Spalten, Navigation links, Inhalt rechts, Fuss über beide Spalten. Weise die Bereiche mit den Namen <code>kopf</code>, <code>navi</code>, <code>inhalt</code> und <code>fuss</code> zu.</li>
+        <li><code>header</code> selbst als Grid mit zwei Spalten: der Titel links nimmt den Rest, der Zusatz rechts ist so breit wie sein Text, beides vertikal zentriert. <code>h1</code> und <code>p</code> darin ohne Aussenabstand.</li>
+        <li><code>.kacheln</code>: so viele Spalten, wie Platz haben, jede mindestens 10rem, der Rest wird gleichmässig verteilt, 1rem Lücke.</li>
+        <li><code>.gross</code> erstreckt sich über zwei Spalten und zwei Zeilen. Hintergrund <code>#2f5d3a</code>, weiss, fett.</li>
+        <li>Lücken, die durch die grosse Kachel entstehen, werden mit späteren Kacheln aufgefüllt.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="07-grid-vertiefung/ziel-desktop.png" alt="Zielbild Übung 07 Desktop"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+        <figure><img src="07-grid-vertiefung/ziel-schmal.png" alt="Zielbild Übung 07 schmal"><figcaption>Ziel bei 700 Pixel Breite, ohne Media Query</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Was ändert sich mit <code>auto-fill</code> statt <code>auto-fit</code>, wenn nur zwei Kacheln da sind?</summary>
+        <p>Beide erzeugen so viele Spalten, wie minmax zulässt. auto-fill behält leere Spalten bei, die zwei Kacheln bleiben also 10rem schmal und rechts bleibt Leerraum. auto-fit klappt leere Spalten auf null zusammen, die zwei Kacheln strecken sich über die ganze Breite.</p>
+      </details>
+      <p class="links"><a href="07-grid-vertiefung/index.html">Übung öffnen</a><a class="loesung" href="07-grid-vertiefung/loesung.html">Lösung ansehen</a><a class="loesung" href="07-grid-vertiefung/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="u08">
+    <h2><input type="checkbox" data-id="u08"> Übung 08: Positionierung <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: static, relative, absolute, fixed und sticky, Bezugsrahmen, z-index, float und clear. Dieses Thema ist im Vault noch dünn, lies bei Bedarf den MDN-Artikel zu position.</p>
+      <ol>
+        <li><code>.kopf</code> bleibt beim Scrollen am oberen Rand kleben, Innenabstand 0.75rem oben und unten sowie 1rem seitlich, Hintergrund <code>#2f5d3a</code>, weiss, liegt über dem Inhalt.</li>
+        <li><code>.badge</code> sitzt oben rechts in der Karte mit je 0.5rem Abstand, Innenabstand 0.25rem oben und unten sowie 0.5rem seitlich, Hintergrund <code>#c2410c</code>, weiss, 0.75rem, Ecken 0.25rem. Die Karte muss dafür vorbereitet werden.</li>
+        <li><code>.stapel</code> ist 11rem hoch und dient als Bezugsrahmen. Beide Boxen sind absolut positioniert: A oben links, B 3rem von oben und 5rem von links. A liegt sichtbar über B, obwohl B später im HTML steht.</li>
+        <li><code>.bild</code> wird links vom Text umflossen, mit 1rem Abstand rechts und 0.5rem unten. Der Steckbrief beginnt wieder darunter in voller Breite.</li>
+        <li><code>.nach-oben</code> steht fix unten rechts im Fenster mit je 1rem Abstand, Innenabstand 0.5rem oben und unten sowie 1rem seitlich, Hintergrund <code>#2f5d3a</code>, weiss, keine Unterstreichung, Ecken 0.25rem.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="08-positionierung/ziel-desktop.png" alt="Zielbild Übung 08"><figcaption>Ziel bei 1200 Pixel Breite, Scroll-Verhalten live prüfen</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Wo landet das Badge, wenn die Karte kein <code>position: relative</code> bekommt?</summary>
+        <p>Ein absolut positioniertes Element sucht den nächsten Vorfahren, der selbst positioniert ist, also relative, absolute, fixed oder sticky. Gibt es keinen, ist der Bezug das Fenster. Das Badge klebt dann oben rechts an der Seite statt in der Karte. relative ohne Verschiebung ist der übliche Trick, um ein Element zum Bezugsrahmen zu machen.</p>
+      </details>
+      <p class="links"><a href="08-positionierung/index.html">Übung öffnen</a><a class="loesung" href="08-positionierung/loesung.html">Lösung ansehen</a><a class="loesung" href="08-positionierung/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="u09">
+    <h2><input type="checkbox" data-id="u09"> Übung 09: Media Queries <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Mobile First mit min-width, Breakpoints, display none, Media Query für Druck, prefers-color-scheme.</p>
+      <ol>
+        <li>Basis für alle Breiten: <code>h1</code> 1.5rem mit 0.75rem Abstand unten. Navigation als Flex-Spalte mit 0.5rem Lücke, ohne Aufzählungszeichen und Abstände. <code>main</code> 1rem Innenabstand. <code>.karten</code> als Grid mit einer Spalte und 1rem Lücke. Seitenleiste versteckt.</li>
+        <li>Ab 600 Pixel: Navigation als Reihe mit 1.5rem Lücke, Karten zweispaltig.</li>
+        <li>Ab 900 Pixel: <code>header</code> 2rem Innenabstand, <code>h1</code> 2.5rem. <code>main</code> als Grid mit zwei Spalten, Inhalt und 16rem Seitenleiste, 2rem Lücke, maximal 72rem breit und zentriert. Karten dreispaltig. Seitenleiste sichtbar und oben ausgerichtet.</li>
+        <li>Zusatz Druck: Navigation, Seitenleiste und Footer ausblenden, Header ohne Hintergrund mit schwarzem Text und ohne Innenabstand.</li>
+        <li>Zusatz Dark Mode: <code>body</code> Hintergrund <code>#111827</code> mit Text <code>#e5e7eb</code>, Karten und Seitenleiste <code>#1f2937</code>, Kartenrahmen <code>#374151</code>.</li>
+      </ol>
+      <div class="ziele">
+        <figure><img src="09-media-queries/ziel-mobil.png" alt="Zielbild Übung 09 mobil"><figcaption>480 Pixel</figcaption></figure>
+        <figure><img src="09-media-queries/ziel-tablet.png" alt="Zielbild Übung 09 Tablet"><figcaption>760 Pixel</figcaption></figure>
+        <figure><img src="09-media-queries/ziel-desktop.png" alt="Zielbild Übung 09 Desktop"><figcaption>1200 Pixel</figcaption></figure>
+      </div>
+      <details>
+        <summary>Denkfrage: Warum min-width bei Mobile First, und was ist der Unterschied zwischen <code>(width &lt;= 700px)</code> und <code>(max-width: 700px)</code>?</summary>
+        <p>Bei Mobile First ist die Basis das Handy-Layout, jeder Media Query mit min-width ergänzt nach oben. Grosse Bildschirme bekommen so alle Regeln, kleine nur die Basis, und nichts muss zurückgesetzt werden. In der Prüfung war es umgekehrt: Desktop als Basis und max-width für Mobile, beides ist zulässig. <code>(width &lt;= 700px)</code> ist die neue Bereichssyntax, <code>(max-width: 700px)</code> die klassische, sie bedeuten exakt dasselbe.</p>
+      </details>
+      <p class="links"><a href="09-media-queries/index.html">Übung öffnen</a><a class="loesung" href="09-media-queries/loesung.html">Lösung ansehen</a><a class="loesung" href="09-media-queries/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="u10">
+    <h2><input type="checkbox" data-id="u10"> Übung 10: Prüfungssimulation <span class="zeit">20 Minuten, Timer stellen</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Format wie das Prüfungsszenario CSS 01 auf Moodle: gegeben ist das HTML, das nicht verändert werden darf, und ein CSS, das ergänzt werden muss. Lies die Vorgaben zweimal, bevor du tippst.</p>
+      <p><strong>Vorgaben</strong></p>
+      <ul>
+        <li>Die Hauptstruktur header, main und footer wird mit CSS Grid positioniert. Über das Grid wird gesteuert, dass der Header 5rem und der Footer 3rem hoch ist und main den Rest des Browsers einnimmt.</li>
+        <li>Die Positionierung der Elemente innerhalb von header, footer und der Navigation wird mit Flexbox realisiert.</li>
+        <li>Die Navigation ist rechtsbündig und vertikal zentriert, die Punkte stehen nebeneinander mit 2rem Lücke.</li>
+        <li>Der Text im Footer ist horizontal und vertikal zentriert.</li>
+        <li>Header und Footer haben nur horizontal 1rem Padding.</li>
+        <li>Überschriften und Paragraphen weisen nur horizontal 1rem Padding auf.</li>
+        <li>Die Produkte stehen in drei gleich breiten Spalten mit 1rem Lücke und 1rem Padding seitlich.</li>
+        <li>Der Preis ist fett und rechtsbündig.</li>
+        <li>Der Media Query ist für Ansichtsgrössen von 700 Pixel und kleiner ausgerichtet: Navigation linksbündig und untereinander, Produkte einspaltig, der Artikel mit der Klasse <code>aktion</code> steht zuerst.</li>
+        <li>Das restliche Verhalten entnimmst du den Zielbildern.</li>
+      </ul>
+      <div class="ziele">
+        <figure><img src="10-pruefungssimulation/ziel-desktop.png" alt="Zielbild Prüfungssimulation Desktop"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+        <figure><img src="10-pruefungssimulation/ziel-mobil.png" alt="Zielbild Prüfungssimulation mobil"><figcaption>Ziel bei 480 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Korrekturschlüssel, erst nach Ablauf der Zeit öffnen</summary>
+        <table>
+          <tr><th>Was</th><th>max. Punkte</th></tr>
+          <tr><td>body → grid-template-rows 5rem 1fr 3rem</td><td>2</td></tr>
+          <tr><td>nav ul → display flex mit gap 2rem</td><td>1</td></tr>
+          <tr><td>header → justify-content flex-end, align-items center</td><td>1</td></tr>
+          <tr><td>footer → justify-content center, align-items center</td><td>1</td></tr>
+          <tr><td>header, footer, h1, h2, p → padding 0 1rem</td><td>1</td></tr>
+          <tr><td>.produkte → grid-template-columns repeat(3, 1fr), gap 1rem</td><td>2</td></tr>
+          <tr><td>.preis → font-weight bold, text-align right</td><td>1</td></tr>
+          <tr><td>Media Query max-width 700px → flex-start, column, 1fr, order -1</td><td>1</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>10</strong></td></tr>
+        </table>
+        <p>Typische Abzüge: Höhen über height statt über das Grid, Padding auf allen vier Seiten, Spalten über width 33% statt fr, Media Query mit min-width statt max-width, Reihenfolge über HTML-Umbau statt order.</p>
+      </details>
+      <p class="links"><a href="10-pruefungssimulation/index.html">Übung öffnen</a><a class="loesung" href="10-pruefungssimulation/loesung.html">Lösung ansehen</a><a class="loesung" href="10-pruefungssimulation/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <section id="u11">
+    <h2><input type="checkbox" data-id="u11"> Übung 11: Prüfungssimulation 2 <span class="zeit">20 Minuten, Timer stellen</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Zweite Simulation im Moodle-Format, diesmal näher am Prüfungsszenario CSS 01: die Artikel werden mit Flexbox statt Grid angeordnet, und auf dem Handy dreht sich ihre Reihenfolge. HTML nicht verändern, CSS-Vorlage ergänzen.</p>
+      <p><strong>Vorgaben</strong></p>
+      <ul>
+        <li>Die Hauptstruktur header, main und footer wird mit CSS Grid positioniert. Über das Grid wird gesteuert, dass Header und Footer je 4rem hoch sind und main den Rest des Browsers einnimmt.</li>
+        <li>Die Positionierung der Elemente innerhalb von header, footer, der Navigation und der Termine wird mit Flexbox realisiert.</li>
+        <li>Im Header steht das Logo links und die Navigation rechts, beides vertikal zentriert. Die Navigationspunkte stehen nebeneinander mit 1.5rem Lücke.</li>
+        <li>Im Footer steht der Text links und der Link rechts, beides vertikal zentriert.</li>
+        <li>Header und Footer haben nur horizontal 1rem Padding.</li>
+        <li>Überschriften und Paragraphen weisen nur horizontal 1rem Padding auf.</li>
+        <li>Die Termine stehen zu zweit nebeneinander, jeder Artikel ist halb so breit wie der Container, weitere Artikel brechen in die nächste Zeile um.</li>
+        <li>Das Datum ist kursiv und rechtsbündig.</li>
+        <li>Artikel mit der Klasse <code>ausgebucht</code> sind halb durchsichtig.</li>
+        <li>Der Media Query ist für Ansichtsgrössen von 700 Pixel und kleiner ausgerichtet: Logo und Navigation untereinander und linksbündig, die Navigationspunkte untereinander, die Artikel volle Breite in umgekehrter Reihenfolge.</li>
+        <li>Das restliche Verhalten entnimmst du den Zielbildern.</li>
+      </ul>
+      <div class="ziele">
+        <figure><img src="11-pruefungssimulation-2/ziel-desktop.png" alt="Zielbild Prüfungssimulation 2 Desktop"><figcaption>Ziel bei 1200 Pixel Breite</figcaption></figure>
+        <figure><img src="11-pruefungssimulation-2/ziel-mobil.png" alt="Zielbild Prüfungssimulation 2 mobil"><figcaption>Ziel bei 480 Pixel Breite</figcaption></figure>
+      </div>
+      <details>
+        <summary>Korrekturschlüssel, erst nach Ablauf der Zeit öffnen</summary>
+        <table>
+          <tr><th>Was</th><th>max. Punkte</th></tr>
+          <tr><td>body → grid-template-rows 4rem 1fr 4rem</td><td>2</td></tr>
+          <tr><td>header → justify-content space-between, align-items center; nav ul → display flex, gap 1.5rem</td><td>1</td></tr>
+          <tr><td>footer → justify-content space-between, align-items center</td><td>1</td></tr>
+          <tr><td>header, footer, h1, h2, p → padding 0 1rem</td><td>1</td></tr>
+          <tr><td>.termine → flex-wrap wrap; article → width 50% oder flex-basis 50%</td><td>2</td></tr>
+          <tr><td>.datum → font-style italic, text-align right</td><td>1</td></tr>
+          <tr><td>.ausgebucht → opacity 0.5</td><td>1</td></tr>
+          <tr><td>Media Query max-width 700px → header column und flex-start, nav ul column, .termine column-reverse, article 100%</td><td>1</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>10</strong></td></tr>
+        </table>
+        <p>Typische Abzüge: Höhen über height statt über das Grid, Artikel über Grid statt Flexbox, zwei pro Zeile ohne flex-wrap, Media Query mit min-width oder mit height statt width, Reihenfolge über order an jedem Artikel statt column-reverse, Durchsichtigkeit über rgba am Text statt opacity am Artikel.</p>
+      </details>
+      <p class="links"><a href="11-pruefungssimulation-2/index.html">Übung öffnen</a><a class="loesung" href="11-pruefungssimulation-2/loesung.html">Lösung ansehen</a><a class="loesung" href="11-pruefungssimulation-2/loesung.css">loesung.css</a></p>
+    </div>
+  </section>
+
+  <p class="stand">Stand 16.12.2026, Übung 11 ergänzt. Thema Katzenauffangstation Moosberg wie das WEBG-Projekt. Alle Zielbilder sind aus den Musterlösungen mit Chrome gerendert.</p>
+</div>
+<script>
+  document.querySelectorAll('h2 input[type=checkbox]').forEach(function (box) {
+    var key = 'css-grundlagen-' + box.dataset.id;
+    var section = box.closest('section');
+    if (localStorage.getItem(key) === '1') { box.checked = true; section.classList.add('erledigt'); }
+    box.addEventListener('change', function () {
+      localStorage.setItem(key, box.checked ? '1' : '0');
+      section.classList.toggle('erledigt', box.checked);
+    });
+  });
+</script>
+</body>
+</html>

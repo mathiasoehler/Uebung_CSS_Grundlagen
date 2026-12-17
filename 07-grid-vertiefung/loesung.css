@@ -1,0 +1,61 @@
+/* Übung 07: Grid Vertiefung, Musterlösung */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem 2rem; }
+nav { background-color: #e8f0ea; padding: 1rem; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { color: #2f5d3a; }
+main { padding: 1rem; }
+.kachel { background-color: #cbd5e1; padding: 1rem; border-radius: 0.25rem; min-height: 6rem; }
+
+/* 1. Seitenlayout: Areas benennen, dann jedem Element seine Area zuweisen.
+   Zwei Spalten, drei Zeilen, die mittlere Zeile nimmt den Rest. */
+.seite {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "kopf kopf"
+        "navi inhalt"
+        "fuss fuss";
+}
+
+header { grid-area: kopf; }
+nav    { grid-area: navi; }
+main   { grid-area: inhalt; }
+footer { grid-area: fuss; }
+
+/* 2. Kopf: zwei Spalten, die zweite so breit wie ihr Inhalt. */
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+header h1, header p {
+    margin: 0;
+}
+
+/* 3. Kacheln: auto-fit erzeugt so viele Spalten, wie minmax zulässt,
+   und streckt sie auf die volle Breite. */
+.kacheln {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+}
+
+/* 4. Grosse Kachel: span zählt Zellen, nicht Linien. */
+.gross {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-color: #2f5d3a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 5. dense füllt Lücken mit späteren Kacheln, die noch hineinpassen. */
+.kacheln {
+    grid-auto-flow: dense;
+}

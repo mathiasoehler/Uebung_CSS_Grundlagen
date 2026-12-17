@@ -1,0 +1,31 @@
+/* Übung 04: Flexbox Grundlagen
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+a.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #2f5d3a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 0.25rem;
+}
+
+/* 1. Kopfleiste: Logo links, Navigation rechts, vertikal zentriert */
+
+
+/* 2. Navigation: Punkte nebeneinander */
+
+
+/* 3. Hero: Inhalt horizontal und vertikal zentriert */
+
+
+/* 4. Kartenreihe: drei gleich breite Karten */
+
+
+/* 5. Karte: Button immer am unteren Rand */
+
+
+/* 6. Seitenleiste: Liste als Spalte */

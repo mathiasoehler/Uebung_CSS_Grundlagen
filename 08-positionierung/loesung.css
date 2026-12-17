@@ -1,0 +1,84 @@
+/* Übung 08: Positionierung, Musterlösung */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+.karte { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; }
+.box { width: 8rem; height: 8rem; display: flex; justify-content: center; align-items: center; font-size: 2rem; color: #ffffff; }
+.a { background-color: #2f5d3a; }
+.b { background-color: #c2410c; }
+.bild { width: 10rem; height: 8rem; background-color: #cbd5e1; border-radius: 0.25rem; }
+.fueller { padding: 1.5rem 0; border-bottom: 1px dashed #e5e7eb; }
+
+/* 1. sticky verhält sich wie static, bis die Leiste den oberen Rand erreicht,
+   dann bleibt sie bei top 0 stehen. z-index hebt sie über den Inhalt. */
+.kopf {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background-color: #2f5d3a;
+    color: #ffffff;
+}
+
+/* 2. Das Badge ist absolut zur Karte positioniert. Dafür braucht die Karte
+   position relative, sonst wäre der Bezug das Fenster. */
+.karte {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #c2410c;
+    color: #ffffff;
+    font-size: 0.75rem;
+    border-radius: 0.25rem;
+}
+
+/* 3. Der Stapel ist der Bezugsrahmen, die Boxen liegen absolut darin.
+   B steht später im HTML und läge deshalb oben, z-index 2 dreht das um. */
+.stapel {
+    position: relative;
+    height: 11rem;
+}
+
+.box {
+    position: absolute;
+}
+
+.a {
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.b {
+    top: 3rem;
+    left: 5rem;
+}
+
+/* 4. float nimmt das Bild aus dem Fluss, der Text läuft rechts daran vorbei.
+   clear beendet das Umfliessen beim Steckbrief. */
+.bild {
+    float: left;
+    margin: 0 1rem 0.5rem 0;
+}
+
+.text h3 {
+    clear: both;
+}
+
+/* 5. fixed bezieht sich auf das Fenster und scrollt nicht mit. */
+.nach-oben {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #2f5d3a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 0.25rem;
+}

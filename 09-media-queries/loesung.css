@@ -1,0 +1,108 @@
+/* Übung 09: Media Queries, Mobile First, Musterlösung */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem; }
+header a { color: #ffffff; }
+.karte { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; }
+.karte h3, .karte p { margin: 0 0 0.5rem; }
+.seitenleiste { background-color: #e8f0ea; padding: 1rem; border-radius: 0.5rem; }
+
+/* 1. Basis: gilt für alle Breiten, also zuerst das Handy bedienen. */
+header h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    padding: 1rem;
+}
+
+.karten {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.seitenleiste {
+    display: none;
+}
+
+/* 2. Ab 600px: min-width, weil Mobile First nach oben erweitert. */
+@media (min-width: 600px) {
+    header nav ul {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .karten {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 3. Ab 900px: main wird selbst ein Grid mit Inhalt und Seitenleiste. */
+@media (min-width: 900px) {
+    header {
+        padding: 2rem;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: 1fr 16rem;
+        gap: 2rem;
+        max-width: 72rem;
+        margin: 0 auto;
+    }
+
+    .karten {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seitenleiste {
+        display: block;
+        align-self: start;
+    }
+}
+
+/* 4. Druck: nur das Wesentliche aufs Papier. */
+@media print {
+    header nav, .seitenleiste, footer {
+        display: none;
+    }
+
+    header {
+        background-color: transparent;
+        color: #000000;
+        padding: 0;
+    }
+}
+
+/* 5. Dark Mode über die Systemeinstellung. */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #111827;
+        color: #e5e7eb;
+    }
+
+    .karte {
+        border-color: #374151;
+        background-color: #1f2937;
+    }
+
+    .seitenleiste {
+        background-color: #1f2937;
+    }
+}

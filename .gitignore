@@ -1,0 +1,8 @@
+# WebStorm-Projektdateien, auch in den Unterordnern
+.idea/
+
+# Vom Render-Skript kurzzeitig angelegte Hilfsdateien
+_wrapper_*.html
+
+# Persönliches Fehlerprotokoll, bleibt lokal
+/FRAGEN.md

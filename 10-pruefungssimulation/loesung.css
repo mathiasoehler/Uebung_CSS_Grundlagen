@@ -1,0 +1,93 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100%;
+    display: grid;
+    grid-template-rows: 5rem 1fr 3rem; /* Hauptstruktur: Header 5rem, Footer 3rem, main Rest */
+}
+
+header, footer {
+    background-color: grey;
+    border: 1px solid #000000;
+    font-weight: 900;
+    color: #ffffff;
+    display: flex;
+    align-items: center; /* vertikal zentriert */
+    padding: 0 1rem; /* Padding nur horizontal */
+}
+
+header {
+    justify-content: flex-end; /* Navigation rechts */
+}
+
+footer {
+    justify-content: center; /* Footer-Text zentriert */
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Navigationspunkte nebeneinander */
+    gap: 2rem;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+main {
+    overflow: auto; /* nicht gefordert, verhindert Überlauf aus dem 100vh-Grid */
+}
+
+h1, h2, p {
+    padding: 0 1rem; /* Padding nur horizontal */
+}
+
+section .produkte {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* drei gleich breite Spalten */
+    gap: 1rem;
+    padding: 0 1rem;
+}
+
+article {
+    border: 1px solid #cccccc;
+}
+
+.preis {
+    font-weight: bold; /* Preis fett und rechtsbündig */
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    header {
+        justify-content: flex-start; /* Mobile: Navigation links */
+    }
+
+    nav ul {
+        flex-direction: column; /* Mobile: Navigation untereinander */
+        gap: 0.25rem;
+    }
+
+    header {
+        height: auto; /* Header wächst mit der Navigation */
+        padding: 0.75rem 1rem;
+    }
+
+    body {
+        grid-template-rows: auto 1fr 3rem;
+    }
+
+    section .produkte {
+        grid-template-columns: 1fr; /* Mobile: eine Spalte */
+    }
+
+    .aktion {
+        order: -1; /* Mobile: Aktionsartikel zuerst */
+    }
+}

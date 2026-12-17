@@ -1,0 +1,27 @@
+/* Übung 05: Flexbox Vertiefung
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem 2rem; }
+header a { color: #ffffff; }
+main { padding: 1rem 2rem; }
+.kachel { background-color: #e8f0ea; padding: 1rem; border-radius: 0.5rem; }
+
+/* 1. Sticky Footer: Footer immer am unteren Fensterrand */
+
+
+/* 2. Kopfzeile: Logo, Claim, Navigation ganz rechts */
+
+
+/* 3. Suchzeile: Eingabefeld wächst, Button nicht */
+
+
+/* 4. Galerie: Kacheln umbrechen, Basis 12rem */
+
+
+/* 5. Katze des Monats: zuerst und über die ganze Breite */
+
+
+/* 6. Kachel «klein»: nicht auf Zeilenhöhe strecken */

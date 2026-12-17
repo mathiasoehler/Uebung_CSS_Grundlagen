@@ -1,0 +1,100 @@
+/* Übung 04: Flexbox Grundlagen, Musterlösung */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+a.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #2f5d3a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 0.25rem;
+}
+
+/* 1. Kopfleiste: space-between schiebt Logo und Navigation an die Ränder,
+   align-items zentriert sie auf der Querachse. */
+.leiste {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #2f5d3a;
+    color: #ffffff;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* 2. Navigation */
+.leiste nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.leiste nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* 3. Hero */
+.hero {
+    height: 16rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #e8f0ea;
+}
+
+.hero h1 {
+    margin: 0 0 0.5rem;
+}
+
+/* 4. Kartenreihe: flex: 1 verteilt die Breite gleichmässig,
+   align-items stretch (Standard) macht alle Karten gleich hoch. */
+.karten {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 2rem;
+}
+
+.karten article {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+}
+
+/* 5. Karte als Spalte, margin-top auto drückt den Button nach unten. */
+.karten article {
+    display: flex;
+    flex-direction: column;
+}
+
+.karten article .button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* 6. Seitenleiste */
+.seitenleiste {
+    padding: 1rem 2rem;
+}
+
+.seitenleiste ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.seitenleiste a {
+    color: #2f5d3a;
+}

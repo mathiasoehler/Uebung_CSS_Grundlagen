@@ -1,0 +1,25 @@
+/* Übung 09: Media Queries
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+header, footer { background-color: #2f5d3a; color: #ffffff; padding: 1rem; }
+header a { color: #ffffff; }
+.karte { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; }
+.karte h3, .karte p { margin: 0 0 0.5rem; }
+.seitenleiste { background-color: #e8f0ea; padding: 1rem; border-radius: 0.5rem; }
+
+/* 1. Basis für alle Breiten: Navigation untereinander, Karten einspaltig, Seitenleiste versteckt */
+
+
+/* 2. Ab 600px: Navigation nebeneinander, Karten zweispaltig */
+
+
+/* 3. Ab 900px: Karten dreispaltig, Seitenleiste rechts sichtbar, grösserer Titel */
+
+
+/* 4. Zusatz Druck: Navigation und Seitenleiste ausblenden */
+
+
+/* 5. Zusatz Dark Mode */

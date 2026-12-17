@@ -1,0 +1,27 @@
+/* Übung 08: Positionierung
+   Das HTML darf nicht verändert werden. Ergänze dieses CSS gemäss Arbeitsblatt. */
+
+/* Vorgegeben, bleibt stehen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: sans-serif; color: #1f2937; }
+main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+.karte { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 1rem; }
+.box { width: 8rem; height: 8rem; display: flex; justify-content: center; align-items: center; font-size: 2rem; color: #ffffff; }
+.a { background-color: #2f5d3a; }
+.b { background-color: #c2410c; }
+.bild { width: 10rem; height: 8rem; background-color: #cbd5e1; border-radius: 0.25rem; }
+.fueller { padding: 1.5rem 0; border-bottom: 1px dashed #e5e7eb; }
+
+/* 1. Kopfleiste klebt beim Scrollen oben */
+
+
+/* 2. Badge oben rechts in der Karte */
+
+
+/* 3. Stapel: B versetzt über A, trotzdem liegt A oben */
+
+
+/* 4. Bild links umflossen, Steckbrief darunter wieder volle Breite */
+
+
+/* 5. Knopf fix unten rechts */
